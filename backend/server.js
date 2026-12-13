@@ -1,12 +1,1 @@
-const http = require('http');
-const PORT = process.env.PORT || 3000;
-http.createServer((req, res) => {
-  res.setHeader('Content-Type', 'application/json');
-  if (req.url === '/health') {
-    res.writeHead(200);
-    res.end(JSON.stringify({ status: 'healthy', uptime: process.uptime() }));
-  } else {
-    res.writeHead(200);
-    res.end(JSON.stringify({ message: 'Docker container running', health: '/health' }));
-  }
-}).listen(PORT, '0.0.0.0', () => console.log('Listening on ' + PORT));
+require("http").createServer((q,s)=>{s.writeHead(200,{"Content-Type":"application/json"});s.end("{\"status\":\"healthy\"}")}).listen(process.env.PORT||3000)

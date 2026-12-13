@@ -1,13 +1,8 @@
 name: Docker Build & Health Verification
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+on: [push, pull_request]
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t app:test ./backend
-      - run: docker run -d --name c -p 3000:3000 app:test && sleep 3 && curl -f http://localhost:3000/health
+      - run: docker build -t app ./backend && docker run -d -p 3000:3000 app && sleep 3 && curl -f http://127.0.0.1:3000/health
