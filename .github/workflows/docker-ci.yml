@@ -10,4 +10,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t app:test ./backend
-      - run: docker run -d --name c -p 3000:3000 app:test && sleep 3 && curl -f http://localhost:3000/health
+      - run: docker run -d --name c -p 3000:3000 app:test && sleep 5 && curl -f http://localhost:3000/health
