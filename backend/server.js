@@ -1,6 +1,1 @@
-const http = require("http");
-const PORT = process.env.PORT || 3000;
-http.createServer((req, res) => {
-  res.writeHead(200, { "Content-Type": "application/json" });
-  res.end(JSON.stringify({ status: req.url === "/health" ? "healthy" : "ok" }));
-}).listen(PORT, () => console.log("Listening on " + PORT));
+require("http").createServer((q,s)=>{s.writeHead(200,{"Content-Type":"application/json"});s.end("{\"status\":\"healthy\"}")}).listen(process.env.PORT||3000)
